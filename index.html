@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f1115" />
+    <title>Image Studio</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="shell">
+        <header class="header">
+          <div class="brand">
+            <span class="brand-mark"></span>
+            <div>
+              <h1>Image Studio</h1>
+              <p>Prompt to image</p>
+            </div>
+          </div>
+          <div class="status" id="status">待机</div>
+        </header>
+
+        <section class="grid">
+          <form class="panel composer" id="form">
+            <label class="field">
+              <span>Prompt</span>
+              <textarea
+                id="prompt"
+                rows="8"
+                placeholder="一张雨夜中的霓虹便利店，电影感，写实摄影，细节丰富"
+                required
+              ></textarea>
+            </label>
+
+            <div class="chips" aria-label="prompt presets">
+              <button type="button" class="chip" data-preset="一张极简产品海报，单色背景，柔光，清晰阴影">产品海报</button>
+              <button type="button" class="chip" data-preset="电影海报风格，强烈光影，对比鲜明，胶片质感">电影海报</button>
+              <button type="button" class="chip" data-preset="一只未来感机械手，黑色背景，精密结构，金属高光">概念图</button>
+            </div>
+
+            <div class="controls">
+              <label class="field">
+                <span>尺寸</span>
+                <select id="size">
+                  <option value="1024x1024">1024 x 1024</option>
+                  <option value="1536x1024">1536 x 1024</option>
+                  <option value="1024x1536">1024 x 1536</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>质量</span>
+                <select id="quality">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="actions">
+              <button class="btn primary" id="generate" type="submit">生成</button>
+              <a class="btn secondary" id="download" hidden download>保存</a>
+            </div>
+
+            <p class="note" id="meta"></p>
+            <p class="error" id="error" aria-live="polite"></p>
+          </form>
+
+          <section class="panel preview">
+            <div class="preview-head">
+              <span>结果</span>
+            </div>
+            <div class="frame" id="frame">
+              <div class="empty" id="empty">生成后的图片会出现在这里</div>
+              <img id="result" alt="生成结果" hidden />
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
